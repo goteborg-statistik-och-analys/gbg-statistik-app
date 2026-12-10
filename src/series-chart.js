@@ -110,7 +110,7 @@ export function fitSeriesChart(container,options){
   return ()=>{finishEntrance();observer.disconnect();cancelAnimationFrame(frame);};
 }
 
-export function attachSeriesInteraction(container,series,unit='Antal personer',{palette=colors,lineDashes=dashes,formatValue=fmt,labelForRow=periodOf,vertical=false,hoverRadius=4}={}){
+export function attachSeriesInteraction(container,series,unit='Antal personer',{palette=colors,lineDashes=dashes,formatValue=fmt,labelForRow=periodOf,vertical=false,hoverRadius=4,tooltipElement=null}={}){
   const svg=container.querySelector('svg');if(!svg)return;
   const rows=series[0].rows,left=Number(svg.dataset.left||88),right=Number(svg.dataset.right||750),top=Number(svg.dataset.plotTop||svg.dataset.top||115),bottom=Number(svg.dataset.plotBottom||svg.dataset.bottom||415);
   const ns='http://www.w3.org/2000/svg';
@@ -123,14 +123,14 @@ export function attachSeriesInteraction(container,series,unit='Antal personer',{
   const yearLabel=make('text',{...typography,'font-size':12,'font-weight':700});
   const labels=series.map(()=>make('text',{...typography,'font-size':11}));
   const swatches=series.map((_,i)=>make('line',{stroke:palette[i],'stroke-width':3,'stroke-dasharray':lineDashes[i]||''}));
-  overlay.append(guide,box,yearLabel,...swatches,...labels);overlay.style.display='none';svg.append(overlay);
+  overlay.append(guide);if(!tooltipElement)overlay.append(box,yearLabel,...swatches,...labels);overlay.style.display='none';svg.append(overlay);
   const announcement=document.createElement('span');announcement.className='sr-only';announcement.setAttribute('role','status');container.append(announcement);
   const points=[...svg.querySelectorAll('circle[data-series]')],lines=[...svg.querySelectorAll('path[data-series]')];
   for(const point of points){point.removeAttribute('tabindex');point.querySelector('title')?.remove();}
   svg.setAttribute('tabindex','0');
   let active=-1;
   function clear(){
-    active=-1;overlay.style.display='none';
+    active=-1;overlay.style.display='none';if(tooltipElement)tooltipElement.textContent='';
     points.forEach(point=>{point.setAttribute('r',3);point.removeAttribute('stroke');point.removeAttribute('stroke-width');point.style.opacity='';});lines.forEach(line=>{line.style.opacity='';});
     announcement.textContent='';
   }
@@ -140,17 +140,21 @@ export function attachSeriesInteraction(container,series,unit='Antal personer',{
     yearLabel.textContent=[labelForRow(rows[index]),rows[index].type].filter(Boolean).join(' · ');
     labels.forEach((label,i)=>{const value=series[i].rows.find(row=>row.year===year)?.value;label.textContent=(series.length===1&&series[i].isDefaultName?'':series[i].name+': ')+(value==null?'Uppgift saknas':formatValue(value)+' '+unit.toLowerCase().replace(/^antal /,''));});
     overlay.style.display='';
-    labels.forEach(label=>label.setAttribute('font-size',11));
-    const viewportWidth=svg.viewBox?.baseVal?.width||1000;
-    const maxWidth=viewportWidth-16;
-    let width=Math.max(100,yearLabel.getComputedTextLength()+24,...labels.map(label=>label.getComputedTextLength()+60));
-    const fontSize=Math.min(11,11*(maxWidth-60)/Math.max(1,width-60));
-    labels.forEach(label=>label.setAttribute('font-size',fontSize));
-    width=Math.min(maxWidth,width);const height=36+series.length*20;
-    const bx=Math.max(8,Math.min(viewportWidth-8-width,x+width+16<viewportWidth-8?x+16:x-width-16)),by=top+8;
-    box.setAttribute('x',bx);box.setAttribute('y',by);box.setAttribute('width',width);box.setAttribute('height',height);
-    yearLabel.setAttribute('x',bx+12);yearLabel.setAttribute('y',by+20);
-    labels.forEach((label,i)=>{const cy=by+39+i*20;label.setAttribute('x',bx+43);label.setAttribute('y',cy);swatches[i].setAttribute('x1',bx+12);swatches[i].setAttribute('x2',bx+34);swatches[i].setAttribute('y1',cy-4);swatches[i].setAttribute('y2',cy-4);});
+    if(tooltipElement){
+      tooltipElement.textContent=[yearLabel.textContent,...labels.map(label=>label.textContent)].join(' · ');
+    }else{
+      labels.forEach(label=>label.setAttribute('font-size',11));
+      const viewportWidth=svg.viewBox?.baseVal?.width||1000;
+      const maxWidth=viewportWidth-16;
+      let width=Math.max(100,yearLabel.getComputedTextLength()+24,...labels.map(label=>label.getComputedTextLength()+60));
+      const fontSize=Math.min(11,11*(maxWidth-60)/Math.max(1,width-60));
+      labels.forEach(label=>label.setAttribute('font-size',fontSize));
+      width=Math.min(maxWidth,width);const height=36+series.length*20;
+      const bx=Math.max(8,Math.min(viewportWidth-8-width,x+width+16<viewportWidth-8?x+16:x-width-16)),by=top+8;
+      box.setAttribute('x',bx);box.setAttribute('y',by);box.setAttribute('width',width);box.setAttribute('height',height);
+      yearLabel.setAttribute('x',bx+12);yearLabel.setAttribute('y',by+20);
+      labels.forEach((label,i)=>{const cy=by+39+i*20;label.setAttribute('x',bx+43);label.setAttribute('y',cy);swatches[i].setAttribute('x1',bx+12);swatches[i].setAttribute('x2',bx+34);swatches[i].setAttribute('y1',cy-4);swatches[i].setAttribute('y2',cy-4);});
+    }
     const guidePosition=vertical?top+(year-rows[0].year)/(rows.at(-1).year-rows[0].year||1)*(bottom-top):x;
     guide.setAttribute(vertical?'y1':'x1',guidePosition);guide.setAttribute(vertical?'y2':'x2',guidePosition);
     points.forEach(point=>{const selected=Number(point.dataset.year)===year;point.setAttribute('r',selected?hoverRadius:3);point.setAttribute('stroke',selected?'#ffffff':'none');point.setAttribute('stroke-width',selected?1.5:0);point.style.opacity=selected?'1':point.dataset.endpoint==='true'?'1':'0';});

@@ -1,0 +1,114 @@
+.demography-page {background:#f4f6f7}
+.indicator-list {margin:36px 0 24px;padding:clamp(14px,2.4vw,28px);background:#fff;border-radius:8px;box-shadow:0 2px 10px rgb(31 31 31 / 8%)}
+.indicator-list h2 {margin:0;padding:16px 0 10px;border-bottom:1px solid #d1d9dc;font-size:18px}
+.indicator-foot {margin:14px 0 0}
+.indicator-key,.indicator-key span {display:flex;align-items:center;gap:7px}
+.indicator-key {flex-wrap:wrap;gap:10px 24px;margin:12px 0 24px;font-size:12px}
+.indicator-key i {display:inline-block}
+.indicator-key .ring {width:12px;height:12px;border:3px solid #008391;border-radius:50%}
+.indicator-key .line {width:2px;height:14px;background:#1f1f1f}
+.indicator-key .band {width:22px;height:12px;background:#e1e9ed}
+.indicator-grid,.indicator-head {display:grid;grid-template-columns:minmax(120px,1.3fr) repeat(3,minmax(88px,1fr)) minmax(160px,2.4fr) minmax(74px,.65fr);align-items:center;gap:18px}
+.indicator-head {border-bottom:2px solid #3f5564;font-size:12px;font-weight:700;padding:10px 0;text-align:right}
+.indicator-head span:first-child,.indicator-head span:nth-child(5) {text-align:left}
+.demography-page .indicator-row {border:0;border-bottom:1px solid #d1d9dc;border-radius:0;margin:0;padding:0;background:#fff;box-shadow:none}
+.indicator-grid {min-height:84px;font-variant-numeric:tabular-nums}
+.indicator-value,.indicator-rank {text-align:right}
+.indicator-rank {white-space:nowrap;font-size:13px}
+.indicator-value small,.indicator-rank small {display:none}
+.indicator-plot {position:relative}
+.indicator-plot svg:focus {outline:none}
+.indicator-plot svg:focus-visible {outline:2px solid #0077bc;outline-offset:2px}
+:is(.indicator-plot,.indicator-trend) svg.pointer-focus:focus {outline:none}
+.indicator-plot .comparison-readout {position:absolute;z-index:2;bottom:85%;left:0;background:white;box-shadow:0 2px 9px #bdc5c8;min-height:0;font-size:12px;padding:4px 8px}
+.indicator-plot output:empty {display:none}
+.indicator-plot [data-point] {cursor:pointer}
+.indicator-plot-hint {font-size:11px;font-weight:400}
+.indicator-detail {padding:8px 0 22px}
+.indicator-detail p,.indicator-foot {font-size:12px}
+@media(max-width:740px){
+  .indicator-head {display:block;border:0;text-align:left}
+  .indicator-head > :not(.indicator-plot-heading) {display:none}
+  .indicator-key {padding-bottom:14px;border-bottom:2px solid #3f5564;margin-bottom:0}
+  .indicator-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;padding:12px 0}
+  .indicator-name,.indicator-plot {grid-column:1/-1}
+  .indicator-name {grid-row:1}
+  .indicator-plot {grid-row:3}
+  .indicator-value,.indicator-rank {text-align:left}
+  .indicator-value small,.indicator-rank small {display:block;font-size:11px;font-weight:700}
+}
+.indicator-name,.indicator-value {font-size:13px;font-weight:400}
+.indicator-name small {display:block;font-size:12px}
+.indicator-tools h2 {margin-right:6px;padding:0;border:0;font-weight:700}
+.indicator-tools {display:flex;align-items:center;gap:2px;padding:10px 0;border-bottom:1px solid #d1d9dc}
+.indicator-tools .indicator-key {margin:0;padding:0;border:0}
+.indicator-tools > button[popovertarget] {anchor-name:--download-list;display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;background:transparent;color:#3f5564;border:0;border-radius:4px;cursor:pointer}
+.indicator-tools > [popover] {position:fixed;position-anchor:--download-list;inset:auto;top:anchor(bottom);left:anchor(left);margin:3px 0 0;padding:4px;background:white;border:1px solid #d1d9dc;border-radius:4px;box-shadow:0 2px 10px rgb(31 31 31 / 8%)}
+.indicator-tools > [popover] button {display:block;width:100%;text-align:left;background:white;border:0;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer}
+.indicator-tools > [popover] button:hover,.indicator-tools > button[popovertarget]:hover {background:#f4f6f7}
+
+.indicator-head .trend-heading,.indicator-trend {text-align:center}
+.trend-heading small {display:block;font-weight:400}
+.indicator-trend svg {display:block;width:100%;max-width:108px;height:30px;margin:auto}
+.indicator-trend small {display:none}
+.indicator-tools > button[popovertarget]:focus-visible {outline:2px solid #0077bc;outline-offset:1px}
+@media(max-width:740px){
+  .indicator-trend {grid-column:1/-1;grid-row:3;display:flex;align-items:center;gap:12px}
+  .indicator-trend small {display:block;font-size:11px;font-weight:700}
+  .indicator-trend svg {margin:0}
+  .indicator-plot {grid-row:4}
+}
+.indicator-trend {position:relative}
+.indicator-trend svg:focus-visible {outline:2px solid #0077bc;outline-offset:2px}
+.trend-tooltip:not(:empty) {position:absolute;bottom:100%;left:50%;transform:translateX(-50%);z-index:2;width:max-content;padding:4px 8px;border-radius:4px;background:white;box-shadow:0 2px 9px #bdc5c8;color:#1f1f1f;font-size:12px;pointer-events:none}
+.municipality-control {margin-left:auto;display:flex;align-items:center}
+.municipality-control button {background:white;color:#1f1f1f;border:0;border-radius:4px;font:inherit;cursor:pointer;padding:7px}
+.municipality-control button:hover {background:#f4f6f7}
+#compare-city {display:flex;align-items:center;gap:6px;anchor-name:--city-control}
+#compare-city.has-city svg {display:none}
+#compare-city.has-city::before {content:"";width:10px;height:10px;background:#674b99;transform:rotate(45deg)}
+#clear-city {font-size:17px}
+#city-picker {position:fixed;position-anchor:--city-control;inset:auto;top:anchor(bottom);right:anchor(right);margin:4px 0 0;padding:12px;width:210px;border:1px solid #d1d9dc;border-radius:6px;box-shadow:0 3px 12px rgb(31 31 31 / 12%);background:white}
+#city-picker:popover-open {display:grid;gap:6px}
+#city-picker input,#city-picker select {width:100%;font-size:12px}
+#city-picker button {background:#f4f6f7}
+.municipality-control :is(input,select,button):focus-visible {outline:2px solid #0077bc;outline-offset:2px}
+.municipality-control.pointer-focus :is(input,select,button):focus {outline:none}
+
+@media(min-width:741px){
+  .indicator-head > span:nth-child(2),.indicator-head > span:nth-child(4),.indicator-value {text-align:center}
+}
+@media screen and (min-width:741px){
+  .indicator-head {position:sticky;top:0;z-index:3;background:#fff}
+}
+
+#download-housing[popovertarget] {anchor-name:--download-housing}
+#housing-formats {position-anchor:--download-housing}
+#download-labour[popovertarget] {anchor-name:--download-labour}
+#labour-formats {position-anchor:--download-labour}
+#download-education[popovertarget] {anchor-name:--download-education}
+#education-formats {position-anchor:--download-education}
+#download-economy[popovertarget] {anchor-name:--download-economy}
+#economy-formats {position-anchor:--download-economy}
+#download-health[popovertarget] {anchor-name:--download-health}
+#health-formats {position-anchor:--download-health}
+.indicator-list > section + section {margin-top:24px}
+.section-info-button {display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border-radius:4px;color:#3f5564}
+.section-info-button:hover,.section-info button:hover {background:#f4f6f7}
+.section-info-button:focus-visible,.section-info :focus-visible {outline:2px solid #0077bc;outline-offset:2px}
+.section-info {box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:85dvh;padding:0 20px 16px;border:0;border-radius:8px;color:#1f1f1f;box-shadow:0 6px 32px rgb(31 31 31 / 18%)}
+.section-info::backdrop {background:rgb(24 39 48 / 35%)}
+.section-info header {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;height:auto;background:white}
+.section-info h2 {font-size:17px}
+.section-info button {border-radius:4px;padding:6px 9px;font-size:12px}
+.section-info p,.section-info dl {font-size:13px;line-height:1.55}
+.section-info p {margin:12px 0 0}
+.section-info dt,.section-info h3 {margin:14px 0 3px;font-weight:700}
+.section-info dd {margin:0}
+.section-info h3 {font-size:15px}
+.point-details {width:min(360px,calc(100% - 24px))}
+.point-details header {z-index:2}
+.point-details table {width:100%}
+.point-details :is(th,td) {padding:6px 8px}
+.point-details thead th,.point-details tbody tr {background:#fff}
+.point-details thead th {position:static}

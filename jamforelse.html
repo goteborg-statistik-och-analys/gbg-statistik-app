@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Göteborg i jämförelse – Hitta statistik</title>
+  <title>Befolkningsutveckling bland Sveriges kommuner – Hitta statistik</title>
   <link rel="stylesheet" href="styles/styles.css"><link rel="stylesheet" href="styles/area-map.css"><link rel="stylesheet" href="styles/comparison-sheet.css?v=metro-3">
   <link rel="stylesheet" href="styles/site-footer.css">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,10 +11,13 @@
 </head>
 <body class="comparison-page">
   <a class="skip-link" href="#main">Hoppa till innehållet</a>
-  <header class="comparison-header"><a href="./" aria-label="Hitta statistik, startsida"><img src="assets/goteborgs-stad.svg" width="180" height="66" alt="Göteborgs Stad"></a><span>Statistik och analys <span class="pilot">Testversion</span></span></header>
+  <header class="site-header">
+    <a href="./" aria-label="Hitta statistik, startsida"><img src="assets/goteborgs-stad.svg" width="180" height="66" alt="Göteborgs Stad"></a>
+    <span class="site-header-meta"><span>Stadsledningskontoret <span aria-hidden="true">·</span> Statistik och analys</span><span class="pilot">Testversion</span></span>
+  </header>
   <main id="main">
     <nav class="comparison-breadcrumb" aria-label="Brödsmulor"><a href="./">← Hitta statistik</a><span>/ Faktablad</span></nav>
-    <div class="comparison-intro"><p class="eyebrow">Befolkning · 2000–2025</p><h1>Göteborg i jämförelse</h1><p>Hur utvecklas Göteborgs befolkning? Följ folkmängd, tillväxt och åldersstruktur över tid och jämför med andra kommuner.</p><a href="#method">Om statistiken och källorna</a></div>
+    <div class="comparison-intro"><p class="eyebrow">Befolkning · 2000–2025</p><h1>Befolkningsutveckling bland Sveriges kommuner</h1><p>Hur utvecklas Göteborgs befolkning? Följ folkmängd, tillväxt och åldersstruktur över tid och jämför med andra kommuner.</p><a href="#method">Om statistiken och källorna</a></div>
     <p id="load-status" role="status">Hämtar statistik …</p>
     <div id="comparison-content" hidden>
       <nav class="comparison-sections" aria-label="På sidan"><a href="#rankings">Karta och jämförelser</a><a href="#population">Folkmängd</a><a href="#nationalShare">Andel av Sverige</a><a href="#growth">Tillväxt</a><a href="#ages">Medelålder och åldersstruktur</a><a href="#dependencyRatio">Försörjningskvot</a></nav>

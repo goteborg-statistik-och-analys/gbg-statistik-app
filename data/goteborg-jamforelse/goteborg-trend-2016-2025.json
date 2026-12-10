@@ -1,0 +1,65 @@
+{
+  "migrationHistory": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1212/data?lang=sv&outputFormat=json-stat2&valueCodes[Region]=1480&valueCodes[Alder]=tot&valueCodes[Kon]=1,2&valueCodes[ContentsCode]=BE0101A4&valueCodes[Tid]=2016,2017,2018,2019,2020,2021,2022,2023,2024",
+  "series": [
+    {
+      "year": 2016,
+      "population": 556640,
+      "previous": 548190,
+      "net": -1303
+    },
+    {
+      "year": 2017,
+      "population": 564039,
+      "previous": 556640,
+      "net": -2732
+    },
+    {
+      "year": 2018,
+      "population": 571868,
+      "previous": 564039,
+      "net": -2763
+    },
+    {
+      "year": 2019,
+      "population": 579281,
+      "previous": 571868,
+      "net": -2416
+    },
+    {
+      "year": 2020,
+      "population": 583056,
+      "previous": 579281,
+      "net": -2382
+    },
+    {
+      "year": 2021,
+      "population": 587549,
+      "previous": 583056,
+      "net": -3326
+    },
+    {
+      "year": 2022,
+      "population": 596841,
+      "previous": 587549,
+      "net": -236
+    },
+    {
+      "year": 2023,
+      "population": 604616,
+      "previous": 596841,
+      "net": 2126
+    },
+    {
+      "year": 2024,
+      "population": 608993,
+      "previous": 604616,
+      "net": 1110
+    },
+    {
+      "year": 2025,
+      "population": 613278,
+      "previous": 608993,
+      "net": 767
+    }
+  ]
+}

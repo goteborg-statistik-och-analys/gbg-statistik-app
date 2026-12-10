@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Göteborg i jämförelse – Hitta statistik</title>
+  <link rel="stylesheet" href="styles/styles.css"><link rel="stylesheet" href="styles/area-map.css"><link rel="stylesheet" href="styles/comparison-sheet.css?v=metro-3">
+  <link rel="stylesheet" href="styles/site-footer.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="src/demography-sheet.js"></script>
+<link rel="stylesheet" href="styles/demography.css"></head>
+<body class="comparison-page demography-page">
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <a href="./" aria-label="Hitta statistik, startsida"><img src="assets/goteborgs-stad.svg" width="180" height="66" alt="Göteborgs Stad"></a>
+    <span class="site-header-meta"><span>Stadsledningskontoret <span aria-hidden="true">·</span> Statistik och analys</span><span class="pilot">Testversion</span></span>
+  </header>
+  <main id="main">
+    <nav class="comparison-breadcrumb" aria-label="Brödsmulor"><a href="./">← Hitta statistik</a><span>/ Faktablad</span></nav>
+    <div class="comparison-intro"><p class="eyebrow">Faktablad · Demografi, hushåll och boende, arbetsmarknad, utbildning, ekonomi och hälsa</p><h1>Göteborg i jämförelse</h1><p>Var ligger Göteborg bland Sveriges kommuner? Jämför Göteborgs värde med kommunmedianen och se hur värdena fördelar sig.</p></div>
+    <div class="indicator-list">
+      <div class="indicator-key"><span><i class="ring"></i>Göteborg</span><span><i class="line"></i>Kommunmedian</span><span><i class="band"></i>Mittersta 50 procenten</span>        <div class="municipality-control">
+          <button type="button" disabled id="compare-city" popovertarget="city-picker"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4"/></svg><span>Jämför med kommun</span></button>
+          <button id="clear-city" type="button" hidden aria-label="Ta bort jämförelsekommun">×</button>
+          <form id="city-picker" popover><input aria-label="Sök kommun" id="city-search" type="search" autocomplete="off"><select size="6" aria-label="Matchande kommuner"></select><output role="status"></output><button type="submit">Välj kommun</button></form>
+        </div></div>
+      <div class="indicator-head" aria-hidden="true"><span>Indikator</span><span>Göteborg</span><span class="trend-heading">Utveckling i Göteborg</span><span>Kommunmedian</span><span class="indicator-plot-heading">Sveriges kommuner <small class="indicator-plot-hint" id="indicator-plot-hint">(Klicka på en punkt för detaljerad statistik)</small></span><span>Placering</span></div>
+      <section aria-labelledby="demography-heading">
+        <div class="indicator-tools">
+          <h2 id="demography-heading">Demografi</h2>
+          <button type="button" class="section-info-button" aria-label="Om demografin" aria-haspopup="dialog" aria-controls="demography-info" title="Om demografin"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><circle cx="10" cy="6" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <dialog class="section-info" id="demography-info" aria-labelledby="demography-info-title">
+            <header><h2 id="demography-info-title">Om demografin</h2><form method="dialog"><button autofocus>Stäng</button></form></header>
+            <p>Kommunjämförelsen gäller 2025. Trendlinjerna visar Göteborgs utveckling 2016–2025. Uppgifterna kommer från SCB:s befolkningsstatistik. Från 2025 tillför SCB en liten slumpmässig osäkerhet (CKM) i befolkningsuppgifter för att skydda enskilda personer.</p>
+            <dl></dl>
+            <h3>Så läser du jämförelsen</h3>
+            <p>Kommunmedianen är mittvärdet när kommunernas värden ordnas från lägst till högst. Det skuggade fältet visar de mittersta 50 procenten. En större punkt betyder att flera kommuner har närliggande värden.</p>
+            <p>Kommunen med högst värde får plats 1. Lika värden ger delad placering. Bara kommuner med publicerat värde ingår i medianen och placeringen för respektive mått. För summerad fruktsamhet 2025 finns värden för 274 av 290 kommuner.</p>
+          </dialog>
+          <button id="download-demography" disabled type="button" popovertarget="demography-formats" aria-label="Ladda ner demografi" title="Ladda ner demografi"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-3-3 3 3 3-3M4 13v4h12v-4"/></svg></button>
+          <div popover id="demography-formats" aria-label="Filformat"><button type="button" value="xlsx">Excel</button><button type="button" value="csv">CSV</button></div>
+          <span id="demography-download-status" role="status"></span>
+        </div>
+        <div id="demography" aria-live="polite">Hämtar statistik …</div>
+      </section>
+      <section aria-labelledby="housing-heading">
+        <div class="indicator-tools">
+          <h2 id="housing-heading">Hushåll och boende</h2>
+          <button type="button" class="section-info-button" aria-label="Om hushåll och boende" aria-haspopup="dialog" aria-controls="housing-info" title="Om hushåll och boende"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><circle cx="10" cy="6" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <dialog class="section-info" id="housing-info" aria-labelledby="housing-info-title">
+            <header><h2 id="housing-info-title">Om hushåll och boende</h2><form method="dialog"><button autofocus>Stäng</button></form></header>
+            <p>Kommunjämförelsen gäller 2025. Trendlinjerna visar Göteborgs utveckling 2016–2025. SCB använder röjandeskyddsmetoden CKM från 2025 för hushåll och folkmängd. Det innebär att publicerade antal innehåller en liten slumpmässig osäkerhet.</p>
+            <dl></dl>
+            <p>Folkmängden hämtas från SCB:s publicerade årstotaler. <a href="https://www.statistikdatabasen.scb.se/goto/sv/ssd/BefolkningCKM">Folkmängd 2025</a> · <a href="https://www.statistikdatabasen.scb.se/goto/sv/ssd/BefolkningNy">Folkmängd till och med 2024</a></p>
+            <p>Medianen och placeringen bygger på kommuner med publicerade värden. Kommunen med högst värde får plats 1. Lika värden ger delad placering.</p>
+          </dialog>
+          <button id="download-housing" disabled type="button" popovertarget="housing-formats" aria-label="Ladda ner hushåll och boende" title="Ladda ner hushåll och boende"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-3-3 3 3 3-3M4 13v4h12v-4"/></svg></button>
+          <div popover id="housing-formats" aria-label="Filformat"><button type="button" value="xlsx">Excel</button><button type="button" value="csv">CSV</button></div>
+          <span id="housing-download-status" role="status"></span>
+        </div>
+        <div id="housing" aria-live="polite">Hämtar statistik …</div>
+      </section>
+      <section aria-labelledby="labour-heading">
+        <div class="indicator-tools">
+          <h2 id="labour-heading">Arbetsmarknad</h2>
+          <button type="button" class="section-info-button" aria-label="Om arbetsmarknadsstatistiken" aria-haspopup="dialog" aria-controls="labour-info" title="Om arbetsmarknadsstatistiken"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><circle cx="10" cy="6" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <dialog class="section-info" id="labour-info" aria-labelledby="labour-info-title">
+            <header><h2 id="labour-info-title">Om arbetsmarknadsstatistiken</h2><form method="dialog"><button autofocus>Stäng</button></form></header>
+            <p>SCB:s slutliga årsstatistik från Befolkningens arbetsmarknadsstatus (BAS) används för sysselsättning, förankring, arbetslöshet och pendling. Göteborgs tidsserier för dessa mått omfattar 2020–2025. Uppgifterna om unga som varken arbetar eller studerar kommer från MUCF via Kolada och avser 2016–2024.</p>
+            <dl></dl>
+            <h3>Så läser du jämförelsen</h3>
+            <p>Kommunmedianen är mittvärdet när kommunernas värden ordnas från lägst till högst. Det skuggade fältet visar de mittersta 50 procenten. En större punkt betyder att flera kommuner har närliggande värden.</p>
+            <p>Kommunen med högst värde får plats 1, även för arbetslöshet och UVAS. Lika värden ger delad placering. Bara kommuner med publicerat värde ingår i medianen och placeringen för respektive mått.</p>
+          </dialog>
+          <button id="download-labour" disabled type="button" popovertarget="labour-formats" aria-label="Ladda ner arbetsmarknad" title="Ladda ner arbetsmarknad"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-3-3 3 3 3-3M4 13v4h12v-4"/></svg></button>
+          <div popover id="labour-formats" aria-label="Filformat"><button type="button" value="xlsx">Excel</button><button type="button" value="csv">CSV</button></div>
+          <span id="labour-download-status" role="status"></span>
+        </div>
+        <div id="labour" aria-live="polite">Hämtar statistik …</div>
+      </section>
+      <section aria-labelledby="education-heading">
+        <div class="indicator-tools">
+          <h2 id="education-heading">Utbildning</h2>
+          <button type="button" class="section-info-button" aria-label="Om utbildningsstatistiken" aria-haspopup="dialog" aria-controls="education-info" title="Om utbildningsstatistiken"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><circle cx="10" cy="6" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <dialog class="section-info" id="education-info" aria-labelledby="education-info-title">
+            <header><h2 id="education-info-title">Om utbildningsstatistiken</h2><form method="dialog"><button autofocus>Stäng</button></form></header>
+            <p>Utbildningsnivån gäller folkbokförda invånare 25–64 år. Skolmåtten följer elevens hemkommun, oavsett var skolan ligger. Varje mått visar den senaste publicerade perioden i respektive källa.</p>
+            <dl></dl>
+            <h3>Så läser du jämförelsen</h3>
+            <p>Kommunen med högst andel får plats 1 för varje mått. Lika värden ger delad placering. Bara kommuner med publicerat värde ingår i medianen och placeringen.</p>
+          </dialog>
+          <button id="download-education" disabled type="button" popovertarget="education-formats" aria-label="Ladda ner utbildning" title="Ladda ner utbildning"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-3-3 3 3 3-3M4 13v4h12v-4"/></svg></button>
+          <div popover id="education-formats" aria-label="Filformat"><button type="button" value="xlsx">Excel</button><button type="button" value="csv">CSV</button></div>
+          <span id="education-download-status" role="status"></span>
+        </div>
+        <div id="education" aria-live="polite">Hämtar statistik …</div>
+      </section>
+      <section aria-labelledby="economy-heading">
+        <div class="indicator-tools">
+          <h2 id="economy-heading">Ekonomi</h2>
+          <button type="button" class="section-info-button" aria-label="Om ekonomistatistiken" aria-haspopup="dialog" aria-controls="economy-info" title="Om ekonomistatistiken"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><circle cx="10" cy="6" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <dialog class="section-info" id="economy-info" aria-labelledby="economy-info-title">
+            <header><h2 id="economy-info-title">Om ekonomistatistiken</h2><form method="dialog"><button autofocus>Stäng</button></form></header>
+            <p>Inkomstmåtten gäller personer i helårshushåll. Statistiken om ekonomiskt bistånd omfattar både vuxna och barn. Varje mått visar den senaste publicerade perioden i respektive källa.</p>
+            <dl></dl>
+            <p>Kommunen med högst värde får plats 1. Bara kommuner med publicerat värde ingår i medianen och placeringen.</p>
+          </dialog>
+          <button id="download-economy" disabled type="button" popovertarget="economy-formats" aria-label="Ladda ner ekonomi" title="Ladda ner ekonomi"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-3-3 3 3 3-3M4 13v4h12v-4"/></svg></button>
+          <div popover id="economy-formats" aria-label="Filformat"><button type="button" value="xlsx">Excel</button><button type="button" value="csv">CSV</button></div>
+          <span id="economy-download-status" role="status"></span>
+        </div>
+        <div id="economy" aria-live="polite">Hämtar statistik …</div>
+      </section>
+      <section aria-labelledby="health-heading">
+        <div class="indicator-tools">
+          <h2 id="health-heading">Hälsa</h2>
+          <button type="button" class="section-info-button" aria-label="Om hälsostatistiken" aria-haspopup="dialog" aria-controls="health-info" title="Om hälsostatistiken"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><circle cx="10" cy="6" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <dialog class="section-info" id="health-info" aria-labelledby="health-info-title">
+            <header><h2 id="health-info-title">Om hälsostatistiken</h2><form method="dialog"><button autofocus>Stäng</button></form></header>
+            <p>Medellivslängden visas för kvinnor och män i överlappande femårsperioder. I små kommuner kan ett fåtal dödsfall i unga åldrar påverka värdet. Ohälsotalet avser utbetalda ersättningar från sjukförsäkringen, och ändrade regler kan påverka utvecklingen över tid.</p>
+            <dl></dl>
+            <p>Kommunen med högst värde får plats 1. Bara kommuner med publicerat värde ingår i medianen och placeringen.</p>
+          </dialog>
+          <button id="download-health" disabled type="button" popovertarget="health-formats" aria-label="Ladda ner hälsa" title="Ladda ner hälsa"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-3-3 3 3 3-3M4 13v4h12v-4"/></svg></button>
+          <div popover id="health-formats" aria-label="Filformat"><button type="button" value="xlsx">Excel</button><button type="button" value="csv">CSV</button></div>
+          <span id="health-download-status" role="status"></span>
+        </div>
+        <div id="health" aria-live="polite">Hämtar statistik …</div>
+      </section>
+    </div>
+    <dialog class="section-info point-details" id="point-details" aria-labelledby="point-details-title">
+      <header><h2 id="point-details-title">Kommuner i punkten</h2><form method="dialog"><button autofocus>Stäng</button></form></header>
+      <table>
+        <caption></caption>
+        <thead><tr><th scope="col">Kommun</th><th scope="col">Värde</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>Källa <a></a></p>
+    </dialog>
+    <p><a href="jamforelse.html">Fördjupning om befolkningsutveckling bland Sveriges kommuner</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-links">
+      <section aria-labelledby="footer-contact"><h2 id="footer-contact">Kontakta oss</h2><a href="mailto:statistik.analys@stadshuset.goteborg.se">statistik.analys@stadshuset.goteborg.se</a></section>
+      <section aria-labelledby="footer-information"><h2 id="footer-information">Ytterligare information</h2><a href="https://goteborg.se/statistik">goteborg.se/statistik</a><a href="https://statistikdatabas.goteborg.se/">statistikdatabas.goteborg.se</a></section>
+    </div>
+    <div class="footer-about"><p>Den här webbapplikationen är i första hand ett arbetsmaterial som tagits fram för internt bruk inom stadsledningskontoret, Göteborgs Stad. Statistiken kommer från SCB, Skolverket, MUCF, Socialstyrelsen och Försäkringskassan. Applikationen är publicerad via GitHub Pages och ingår inte i Göteborgs Stads officiella webbplats goteborg.se.</p></div>
+  </footer>
+</body>
+</html>
