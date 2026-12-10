@@ -29,14 +29,13 @@ const indicators = [
 const householdSource = 'https://www.statistikdatabasen.scb.se/goto/sv/ssd/HushallT10';
 const stockSource = 'https://www.statistikdatabasen.scb.se/goto/sv/ssd/BO0104T04';
 const koladaSource = id => 'https://api.kolada.se/v3/kpi/' + id;
-const perThousand = 'per 1 000 invånare';
 const householdIndicators = [
-  {id:'singleHouseholds',title:'Ensamstående hushåll'},
-  {id:'coupleHouseholds',title:'Sammanboende hushåll'}
+  {id:'singleHouseholds',title:'Andel ensamstående hushåll'},
+  {id:'coupleHouseholds',title:'Andel sammanboende hushåll'}
 ].map(item=>({
-  ...item,unit:perThousand,decimals:1,source:householdSource+'CKM',historic:householdSource,
-  method:'Publicerat antal hushåll av typen, med eller utan barn, per 1 000 av kommunens publicerade folkmängd den 31 december.',
-  currentNote:'SCB använder CKM för hushåll och folkmängd från 2025.'
+  ...item,unit:'procent',decimals:1,source:householdSource+'CKM',historic:householdSource,
+  method:'Antal hushåll av typen, med eller utan barn, som andel av SCB:s publicerade total för samtliga hushåll i kommunen den 31 december.',
+  currentNote:'SCB använder CKM för hushållsstatistiken från 2025.'
 }));
 const housingIndicators = [
   ...householdIndicators,
