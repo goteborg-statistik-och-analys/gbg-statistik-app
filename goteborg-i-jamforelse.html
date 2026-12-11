@@ -22,12 +22,27 @@
     <nav class="comparison-breadcrumb" aria-label="Brödsmulor"><a href="./">← Hitta statistik</a><span>/ Faktablad</span></nav>
     <div class="comparison-intro"><p class="eyebrow">Faktablad · Demografi, hushåll och boende, arbetsmarknad, utbildning, ekonomi och hälsa</p><h1>Göteborg i jämförelse</h1><p>Var ligger Göteborg bland Sveriges kommuner? Jämför Göteborgs värde med kommunmedianen och se hur värdena fördelar sig.</p></div>
     <div class="indicator-list">
-      <div class="indicator-key"><span><i class="ring"></i>Göteborg</span><span><i class="line"></i>Kommunmedian</span><span><i class="band"></i>Mittersta 50 procenten</span>        <div class="municipality-control">
-          <button type="button" disabled id="compare-city" popovertarget="city-picker"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4"/></svg><span>Jämför med kommun</span></button>
-          <button id="clear-city" type="button" hidden aria-label="Ta bort jämförelsekommun">×</button>
-          <form id="city-picker" popover><input aria-label="Sök kommun" id="city-search" type="search" autocomplete="off"><select size="6" aria-label="Matchande kommuner"></select><output role="status"></output><button type="submit">Välj kommun</button></form>
-        </div></div>
-      <div class="indicator-head" aria-hidden="true"><span>Indikator</span><span>Göteborg</span><span class="trend-heading">Utveckling i Göteborg</span><span>Kommunmedian</span><span class="indicator-plot-heading">Sveriges kommuner <small class="indicator-plot-hint" id="indicator-plot-hint">(Klicka på en punkt för detaljerad statistik)</small></span><span>Placering</span></div>
+      <div class="indicator-header">
+        <div class="indicator-toolbar">
+          <div class="indicator-toolbar-content">
+            <div class="indicator-key">
+              <span><i class="ring" aria-hidden="true"></i>Göteborg</span>
+              <span><i class="line" aria-hidden="true"></i>Kommunmedian</span>
+              <span><i class="band" aria-hidden="true"></i>Mittersta 50 procenten</span>
+            </div>
+            <div class="municipality-control">
+              <button type="button" disabled id="compare-city" popovertarget="city-picker"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4"/></svg><span>Jämför med kommun</span></button>
+              <button id="clear-city" type="button" hidden aria-label="Ta bort jämförelsekommun">×</button>
+              <form id="city-picker" popover><input aria-label="Sök kommun" id="city-search" type="search" autocomplete="off"><select size="6" aria-label="Matchande kommuner"></select><output role="status"></output><button type="submit">Välj kommun</button></form>
+            </div>
+          </div>
+        </div>
+        <div class="indicator-head">
+          <span>Indikator</span><span>Göteborg</span><span class="trend-heading">Utveckling i Göteborg</span><span>Kommunmedian</span>
+          <span class="indicator-plot-heading">Sveriges kommuner <small class="indicator-plot-hint" id="indicator-plot-hint">(Klicka på en punkt för detaljerad statistik)</small></span>
+          <span>Placering</span>
+        </div>
+      </div>
       <section aria-labelledby="demography-heading">
         <div class="indicator-tools">
           <h2 id="demography-heading">Demografi</h2>

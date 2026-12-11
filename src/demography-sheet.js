@@ -217,12 +217,12 @@ function render(indicator, records, exportRows, history, selectedCode){
   if(selectedPoint)points.push(selectedPoint);
   points.sort((a,b)=>a.cx-b.cx);
   const pointsByIndex=new Map(points.map(point=>[String(point.indices[0]),point]));
-  const diamond=selectedPoint ? `<path data-point="${selectedIndex}" transform="translate(${selectedPoint.cx} ${diamondY})" d="M0 -12L12 0 0 12 -12 0Z" fill="#674b99" stroke="white" stroke-width="1.5" role="img" aria-label="${esc(label(selected))}"/>` : '';
+  const diamond=selectedPoint ? `<path class="comparison-marker" data-point="${selectedIndex}" transform="translate(${selectedPoint.cx} ${diamondY})" d="M0 -12L12 0 0 12 -12 0Z" stroke="white" stroke-width="1.5" role="img" aria-label="${esc(label(selected))}"/>` : '';
   const summary='Göteborg '+fmt(city.value,decimals)+' '+unit+' · Kommunmedian '+fmt(median,Math.max(1,decimals))+' · Plats '+city.rank+' av '+rows.length;
   const plot = '<rect x="'+x(quantile(.25))+'" y="27" width="'+(x(quantile(.75))-x(quantile(.25)))+'" height="34" fill="#e1e9ed"/><path d="M16 44h568" stroke="#a3afb4"/>'+
     (min<0 && max>0 ? '<path d="M'+x(0)+' 24v43" stroke="#718188" stroke-dasharray="3 3"/><text x="'+x(0)+'" y="99" text-anchor="middle">0</text>' : '')+
     '<g data-series="kommuner">'+marks+'</g><path d="M'+x(median)+' 19v50" stroke="#1f1f1f" stroke-width="2" pointer-events="none"/>'+
-    '<circle data-point="'+cityIndex+'" cx="'+cityPoint.cx+'" cy="'+baseline+'" r="9" stroke-width="4" stroke="#008391" fill="white" role="img" aria-label="'+esc(cityPoint.text)+'"/>'+
+    `<circle class="gothenburg-marker" data-point="${cityIndex}" cx="${cityPoint.cx}" cy="${baseline}" r="9" stroke-width="4" fill="white" role="img" aria-label="${esc(cityPoint.text)}"/>`+
     diamond+'<text font-size="13" x="10" y="99">'+fmt(min,decimals)+'</text><text font-size="13" x="590" y="99" text-anchor="end">'+fmt(max,decimals)+'</text>';
   const currentMethod=indicator.currentNote ? method+' '+indicator.currentNote : method;
   for(const row of rows){
@@ -337,10 +337,12 @@ function setupPicker(records,onSelect){
     clear.hidden=!row;
     if(panel.matches(':popover-open'))panel.hidePopover();
     onSelect(row?.code);
-    button.focus();
+    button.classList.toggle('focus-restored',Boolean(row));
+    button.focus({preventScroll:true});
   }
   // Textfält kan få :focus-visible även vid musklick.
   const controls=button.closest('.municipality-control');
+  button.addEventListener('blur',()=>button.classList.remove('focus-restored'));
   controls.addEventListener('pointerdown',()=>controls.classList.add('pointer-focus'));
   controls.addEventListener('keydown',()=>controls.classList.remove('pointer-focus'));
   panel.addEventListener('toggle',event=>{
